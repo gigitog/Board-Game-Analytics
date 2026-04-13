@@ -1,0 +1,16 @@
+# Build artifacts
+bin/
+obj/
+
+# VS / VS Code
+.vs/
+.vscode/
+
+# User-specific files
+*.user
+*.suo
+*.rsuser
+*.sln.docstates
+
+# Test output
+TestResults/
