@@ -1,0 +1,51 @@
+@startuml SecretHitlerSimpleRoundSequence
+title SecretHitler Simplified Round Sequence (Overview)
+
+actor "AI Strategies" as AI
+participant "GameEngine" as Engine
+participant "GameState" as State
+participant "ElectionResolver" as Election
+participant "LegislativeResolver" as Legislative
+participant "ExecutiveResolver" as Executive
+participant "WinChecker" as Win
+participant "GameSink" as Sink
+
+note right of Engine
+  One Round Flow
+end note
+
+Engine -> State : Next President
+Engine -> Election : Nominate & Vote
+alt Government Elected
+  Election --> Engine : President, Chancellor
+  Engine -> Win : Check Hitler Chancellor?
+  alt Game Ends
+    Win --> Engine : Fascist Win
+  else Continue
+    Engine -> Legislative : Draw 3, Discard 2, Enact 1
+    Legislative --> Engine : Policy Enacted
+    Engine -> Win : Check Policy Victory?
+    alt Game Ends
+      Win --> Engine : Policy Win
+    else Continue
+      alt Fascist Policy w/ Power
+        Engine -> Executive : Use Power
+        Executive --> Engine : Power Applied
+        Engine -> Win : Check Execution Win?
+        alt Game Ends
+          Win --> Engine : Liberal Win (Hitler Killed)
+        end
+      end
+    end
+  end
+else Government Failed
+  Election --> Engine : +1 Election Failures
+  alt Chaos (3 fails)
+    Election -> State : Chaos Policy Enacted
+    Engine -> Win : Check Policy Victory?
+  end
+end
+
+Engine -> Sink : Log Round
+Engine -> State : Next Round
+@enduml

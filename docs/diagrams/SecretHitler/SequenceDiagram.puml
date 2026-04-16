@@ -1,0 +1,112 @@
+@startuml SecretHitlerSequence
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+title SecretHitlerSim - Sequence Diagram (Single Game)
+
+actor User
+participant "Program" as Program
+participant "SimulationRunner" as Runner
+participant "SeedGenerator" as SeedGen
+participant "GameEngine" as Engine
+participant "GameState" as State
+participant "ElectionResolver" as Election
+participant "IStrategySet" as Strategy
+participant "LegislativeSessionResolver" as Legislative
+participant "ExecutiveActionResolver" as Executive
+participant "WinConditionChecker" as WinCheck
+participant "IGameSink" as Sink
+
+User -> Program : run application
+Program -> Runner : RunAll(config, ruleset, strategies, sink)
+
+loop for each game
+  Runner -> SeedGen : CreateSeed(baseSeed, gameId, playerCount)
+  SeedGen --> Runner : seed
+
+  Runner -> Engine : Initialize(state, ruleset, seed)
+  Engine -> State : create players, roles, deck, government
+  Engine -> Sink : OnRoundStart(state)
+
+  loop until game over
+    Runner -> Engine : PlayRound(state, strategies, sink)
+
+    Engine -> Election : BuildEligibleChancellorList(state)
+    Election --> Engine : eligible candidates
+
+    Engine -> Strategy : ChooseChancellor(state, presidentId, eligible)
+    Strategy --> Engine : chancellorId
+
+    Engine -> Election : ResolveVote(state, strategies)
+    Election -> Strategy : VoteGovernment(...) for each alive player
+    Strategy --> Election : votes
+    Election --> Engine : government elected?
+
+    alt Government rejected
+      Engine -> Election : ApplyFailedElection(state)
+
+      alt Chaos threshold reached
+        Engine -> Election : ApplyChaosPolicy(state)
+        Election --> Engine : top deck policy enacted
+        Engine -> Sink : OnPolicyEnacted(state, policy)
+
+        Engine -> WinCheck : CheckAfterPolicy(state)
+        alt policy win reached
+          WinCheck --> Engine : true
+          Engine -> Sink : OnGameEnd(state)
+        else continue
+          WinCheck --> Engine : false
+          Engine -> Sink : OnRoundStart(state)
+        end
+
+      else no chaos
+        Engine -> Sink : OnElectionResolved(state)
+        Engine -> Sink : OnRoundStart(state)
+      end
+
+    else Government elected
+      Engine -> Sink : OnElectionResolved(state)
+
+      Engine -> WinCheck : CheckAfterElection(state)
+      alt Hitler elected after threshold
+        WinCheck --> Engine : true
+        Engine -> Sink : OnGameEnd(state)
+      else continue
+        WinCheck --> Engine : false
+
+        Engine -> Legislative : Resolve(state, strategies)
+        Legislative -> Strategy : PresidentDiscard(state, hand3)
+        Strategy --> Legislative : discarded by president
+        Legislative -> Strategy : ChancellorDiscard(state, hand2)
+        Strategy --> Legislative : discarded by chancellor
+        Legislative --> Engine : enacted policy
+
+        Engine -> Sink : OnPolicyEnacted(state, policy)
+
+        Engine -> WinCheck : CheckAfterPolicy(state)
+        alt Liberal/Fascist policy victory
+          WinCheck --> Engine : true
+          Engine -> Sink : OnGameEnd(state)
+        else continue
+          WinCheck --> Engine : false
+
+          Engine -> Executive : Resolve(state, strategies, sink)
+          Executive -> Strategy : Choose target / veto decisions
+          Strategy --> Executive : decision
+          Executive -> Sink : OnExecutiveAction(state, power)
+
+          Engine -> WinCheck : CheckAfterExecution(state, targetId)
+          alt Hitler executed
+            WinCheck --> Engine : true
+            Engine -> Sink : OnGameEnd(state)
+          else no immediate win
+            WinCheck --> Engine : false
+            Engine -> Sink : OnRoundStart(state)
+          end
+        end
+      end
+    end
+  end
+end
+@enduml
