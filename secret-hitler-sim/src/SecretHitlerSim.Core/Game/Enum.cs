@@ -1,21 +1,28 @@
 namespace SecretHitlerSim.Core.Game;
 
-public enum Affiliation
+public enum PolicyType
 {
     Fascist,
     Liberal
+}
+
+public enum PartyType
+{
+    Fascist,
+    Liberal
+}
+
+public enum RoleType
+{
+    Fascist,
+    Liberal,
+    Hitler
 }
 
 public enum Vote
 {
     Yes,
     No
-}
-
-public enum RoleType
-{
-    NonHitler,
-    Hitler
 }
 
 public enum Position
