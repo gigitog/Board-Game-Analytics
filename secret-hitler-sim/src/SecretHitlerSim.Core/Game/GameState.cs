@@ -1,4 +1,4 @@
-namespace SecretHitlerSim.Core.Game;
+namespace SH.GameLogic.Game;
 
 public class GameState
 {

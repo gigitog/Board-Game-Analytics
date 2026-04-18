@@ -1,7 +1,7 @@
-﻿using SecretHitlerSim.Core.Config;
-using SecretHitlerSim.Core.Game;
+﻿using SH.GameLogic.Config;
+using SH.GameLogic.Game;
 
-namespace SecretHitlerSim.ConsoleApp;
+namespace SH.Simulation;
 
 internal static class Program
 {

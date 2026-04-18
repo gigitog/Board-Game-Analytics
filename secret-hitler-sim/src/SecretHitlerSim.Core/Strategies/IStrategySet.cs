@@ -1,4 +1,4 @@
-namespace SecretHitlerSim.Core.Strategies;
+namespace SH.GameLogic.Strategies;
 
 public interface IStrategySet
 {

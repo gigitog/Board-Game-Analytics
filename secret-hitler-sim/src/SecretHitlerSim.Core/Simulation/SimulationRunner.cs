@@ -1,8 +1,8 @@
 
-using SecretHitlerSim.Core.Config;
-using SecretHitlerSim.Core.Game;
+using SH.GameLogic.Config;
+using SH.GameLogic.Game;
 
-namespace SecretHitlerSim.Core.Simulation;
+namespace SH.GameLogic.Simulation;
 
 public class SimulationRunner
 {
@@ -11,9 +11,9 @@ public class SimulationRunner
         
     }
 
-    public void RunSingleGame()
+    public void RunSingleGame(int seed, byte playerCount)
     {
         GameEngine gameEngine = new GameEngine();
-        gameEngine.StartGame(123); // We will want to pass in a seed here eventually, but for now we can just hardcode it
+        gameEngine.PlayGame(seed, playerCount);
     }
 }

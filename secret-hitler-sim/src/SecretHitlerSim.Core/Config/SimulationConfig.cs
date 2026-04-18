@@ -1,4 +1,4 @@
-namespace SecretHitlerSim.Core.Config;
+namespace SH.GameLogic.Config;
 
 public class SimulationConfig
 {

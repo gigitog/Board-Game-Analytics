@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\SecretHitlerSim.Core\SecretHitlerSim.Core.csproj" />
+    <ProjectReference Include="..\SecretHitlerSim.Core\SH.GameLogic.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

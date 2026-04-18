@@ -1,4 +1,4 @@
-namespace SecretHitlerSim.Core.Game;
+namespace SH.GameLogic.Game;
 
 public enum PolicyType
 {
@@ -46,7 +46,23 @@ public enum WinReasonType
     FiveLiberalPolicies, SixFascistPolicies, HitlerElectedChancellor, HitlerExecuted
 }
 
+public enum GameResult
+{
+    Ongoing,
+    LiberalWin,
+    FascistWin
+}
+
 public enum PlayerStatus
 {
     Alive, Executed
+}
+
+public enum PresidentialPower
+{
+    None,
+    InvestigateLoyalty,
+    CallSpecialElection,
+    PolicyPeek,
+    Execution
 }

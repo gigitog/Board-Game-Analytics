@@ -1,4 +1,4 @@
-namespace SecretHitlerSim.Core.Game;
+namespace SH.GameLogic.Game;
 
 // Game engine will be responsible for managing the game state, processing player actions, 
 // and enforcing the game rules. It will interact with the strategies to determine player decisions 
@@ -12,8 +12,21 @@ public class GameEngine
         System.Console.WriteLine("This is our smoke test 1213");
     }
 
-    public void StartGame(int seed)
+    public void PlayGame(int seed, byte playerCount)
     {
-        
+        PrepareGame(seed, playerCount);
+        // Main game loop
+        while (!gameState.GameOver)
+        {
+            // Process game phases: Election, Legislative, Executive, Discussion
+            // Update game state based on player actions and game rules
+            // Check for win conditions after each phase
+        }
+    }
+
+    private void PrepareGame(int seed, byte playerCount)
+    {
+        // Initialize game state, shuffle decks, assign roles, etc.
+        gameState = new GameState();
     }
 }
