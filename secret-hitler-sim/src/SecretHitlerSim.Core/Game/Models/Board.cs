@@ -1,12 +1,12 @@
 using SH.GameLogic.Game;
 
-public class Board
+public class DefaultBoard : IBoard
 {
     public byte LiberalPoliciesEnacted { get; private set; } = 0;
     public byte FascistPoliciesEnacted { get; private set; } = 0;
     public byte PlayerCount { get; }
 
-    public Board(byte playerCount)
+    public DefaultBoard(byte playerCount)
     {
         PlayerCount = playerCount;
     }
@@ -66,4 +66,15 @@ public class Board
 
     public override string ToString() =>
         $"Liberal: {LiberalPoliciesEnacted}/5 | Fascist: {FascistPoliciesEnacted}/6";
+}
+
+public interface IBoard
+{
+    public byte LiberalPoliciesEnacted { get; }
+    public byte FascistPoliciesEnacted { get; }
+    public byte PlayerCount { get; }
+
+    public PresidentialPower GetCurrentPower();
+    public bool IsVetoPowerUnlocked { get; }
+    public void EnactPolicy(PolicyType type);
 }

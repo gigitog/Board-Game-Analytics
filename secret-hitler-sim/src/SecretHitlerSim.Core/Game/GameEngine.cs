@@ -1,3 +1,5 @@
+using System.Xml.Linq;
+
 namespace SH.GameLogic.Game;
 
 // Game engine will be responsible for managing the game state, processing player actions, 
@@ -27,6 +29,16 @@ public class GameEngine
     private void PrepareGame(int seed, byte playerCount)
     {
         // Initialize game state, shuffle decks, assign roles, etc.
-        gameState = new GameState();
+        IBoard board = new DefaultBoard(playerCount);
+
+        gameState = new GameState(1, 1, playerCount, CreatePlayers(playerCount), board);
+    }
+
+    private List<Player> CreatePlayers(byte playerCount)
+    {
+        List<Player> players = new List<Player>();
+        Player player1 = new Player(1, RoleType.Hitler, PartyType.Fascist, new DefaultFascistStrategy());
+        players.Add(player1);
+        return players;
     }
 }

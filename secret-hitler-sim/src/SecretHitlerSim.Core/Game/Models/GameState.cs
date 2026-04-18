@@ -4,8 +4,14 @@ public class GameState
 {
     public int GameId;
     public int Seed;
-    public byte PlayerCount;
-    public byte AliveCount;
+    public byte PlayerCount; // Total number of players in the game. Defaults are 5-10
+    public List<Player> Players;
+    public List<Player> AlivePlayers => Players.Where(p => p.IsAlive).ToList();
+    
+    // we need alive count to determine game mechanics like elegibility.
+    public byte AliveCount => (byte)AlivePlayers.Count;
+
+    // Round logic
     public int Round;
     public GamePhase Phase;
     public byte PresidentIndex;
@@ -13,13 +19,15 @@ public class GameState
     public byte LastElectedPresidentIndex;
     public byte LastElectedChancellorIndex;
     public byte ElectionFailures;
-    public byte LiberalPolicies;
-    public byte FascistPolicies;
+
+    // Board logic
+    public IBoard Board;
+    public byte LiberalPoliciesEnacted {get => Board.LiberalPoliciesEnacted;}
+    public byte FascistPoliciesEnacted {get => Board.FascistPoliciesEnacted;}
     public bool GameOver;
     public PartyType Winner;
     public WinReasonType WinReason;
-    // public PlayerSlot[] Players = new PlayerSlot[10];
-    // public PolicyDeck Deck;
+    public PolicyDeck Deck;
     // public GovernmentState government;
 
     // public GameState()
@@ -28,6 +36,16 @@ public class GameState
     //     Deck = new PolicyDeck();
     //     government = new GovernmentState();
     // }
+
+    public GameState(int gameId, int seed, byte playerCount, List<Player> players, IBoard board)
+    {
+        GameId = gameId;
+        Seed = seed;
+        PlayerCount = playerCount;
+        Players = players;
+        Board = board;
+        Deck = new PolicyDeck(seed);
+    }
 }
 
 public class GovernmentState
