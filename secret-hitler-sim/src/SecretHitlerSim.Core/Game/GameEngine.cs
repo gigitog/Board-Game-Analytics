@@ -14,24 +14,40 @@ public class GameEngine
         System.Console.WriteLine("This is our smoke test 1213");
     }
 
-    public void PlayGame(int seed, byte playerCount)
+    public void PlayGames(int gameNumber, int seed, byte playerCount)
     {
-        PrepareGame(seed, playerCount);
-        // Main game loop
-        while (!gameState.GameOver)
+        for (int i = 0; i < gameNumber; i++)
         {
-            // Process game phases: Election, Legislative, Executive, Discussion
-            // Update game state based on player actions and game rules
-            // Check for win conditions after each phase
+            PlayGame(i, seed + i, playerCount); // Increment seed for each game to ensure different randomness
         }
     }
+    private void PlayGame(int gameId, int seed, byte playerCount)
+    {
+        PrepareGame(gameId,seed, playerCount);
+        byte debugCounter = 0;
+        
+        // Main game loop
+        
+        // while (!gameState.GameOver)
+        // {
+        //     debugCounter++;
+        //     if (debugCounter > 30)
+        //     {
+        //         throw new Exception("more than 30 itierations, likely an infinite loop. Check game logic.");
+        //         break;
+        //     }
+        //     // Process game phases: Election, Legislative, Executive, Discussion
+        //     // Update game state based on player actions and game rules
+        //     // Check for win conditions after each phase
+        // }
+    }
 
-    private void PrepareGame(int seed, byte playerCount)
+    private void PrepareGame(int gameId, int seed, byte playerCount)
     {
         // Initialize game state, shuffle decks, assign roles, etc.
         IBoard board = new DefaultBoard(playerCount);
 
-        gameState = new GameState(1, 1, playerCount, CreatePlayers(playerCount), board);
+        gameState = new GameState(gameId, seed, playerCount, CreatePlayers(playerCount), board);
     }
 
     private List<Player> CreatePlayers(byte playerCount)

@@ -6,14 +6,14 @@ namespace SH.GameLogic.Simulation;
 
 public class SimulationRunner
 {
-    public void RunGames(SimulationConfig simConfig, GameRuleset ruleset)
-    {
-        
-    }
-
-    public void RunSingleGame(int seed, byte playerCount)
+    public void RunGames(int gameNumber, int seed, SimulationConfig simConfig, GameRuleset ruleset)
     {
         GameEngine gameEngine = new GameEngine();
-        gameEngine.PlayGame(seed, playerCount);
+        // gameEngine.PlayGames(gameNumber,seed, ruleset.PlayerCount);
+    }
+
+    public void RunSingleGame(int gameId, int seed, byte playerCount)
+    {
+        
     }
 }

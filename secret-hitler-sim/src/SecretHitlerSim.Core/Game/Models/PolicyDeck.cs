@@ -3,39 +3,49 @@ public class PolicyDeck
 {
     private Stack<Policy> drawPile;
     private List<Policy> discardPile;
-    private Random random;
+    private int seed;
     public int RemainingCount => drawPile.Count;
 
-    public PolicyDeck(int seed)
+    public PolicyDeck(int seed, byte liberalCount = 11, byte fascistCount = 6)
     {
-        random = new Random(seed);
-        InitializeDeck();
+        this.seed = seed;
+        InitializeDeck(liberalCount, fascistCount);
         discardPile = new List<Policy>();
     }
 
-    private void InitializeDeck()
+    private void InitializeDeck(byte liberalCount, byte fascistCount)
     {
         var policies = new List<Policy>();
-        for (int i = 0; i < 11; i++)
+        for (int i = 0; i < liberalCount; i++)
             policies.Add(new Policy(PolicyType.Fascist));
-        for (int i = 0; i < 6; i++)
+        for (int i = 0; i < fascistCount; i++)
             policies.Add(new Policy(PolicyType.Liberal));
 
         Shuffle(policies);                    // Перемешать List
+        // Shuffle(policies);                    // Перемешать List
+        // Shuffle(policies);                    // Перемешать List
         drawPile = new Stack<Policy>(policies); // Stack берёт последний элемент как Top
     }
 
     // Fisher-Yates shuffle
-    private void Shuffle(List<Policy> list)
+    private void Shuffle(List<Policy> unshuffled)
     {
-        LogDeck(list, "Before Shuffle");
-        Console.WriteLine($"Shuffling policies... {list.ToString}");
-        for (int i = list.Count - 1; i > 0; i--)
+        // LogDeck(unshuffled, "Before Shuffle"); 
+        var random = new Random(seed);
+        var shuffled = new List<Policy>();
+        for (int i = unshuffled.Count; i > 0; i--)
         {
-            int j = random.Next(i + 1);
-            (list[i], list[j]) = (list[j], list[i]);
+            // LogDeck(unshuffled, $"UNSHUFFLED, Step {unshuffled.Count - i + 1}");
+            int j = random.Next(i);
+            Policy selected = unshuffled[j];
+            shuffled.Add(selected);
+            unshuffled.RemoveAt(j);
+            // LogDeck(shuffled, $"SHUFFLED, Step {unshuffled.Count - i + 1}");
+            // (unshuffled[i], unshuffled[j]) = (unshuffled[j], unshuffled[i]);
         }
-        LogDeck(list, "After Shuffle");
+        // LogDeck(unshuffled, "SHOULD BE EMPTY");
+        unshuffled.AddRange(shuffled); // Остаток (если есть) добавляем в конец
+        LogDeck(unshuffled, "After Shuffle");
     }
 
     // Президент берёт 3 карты сверху
