@@ -8,6 +8,7 @@ public class PolicyDeck
 
     public PolicyDeck(int seed, byte liberalCount = 11, byte fascistCount = 6)
     {
+        ConsoleWriter.Log(this, $"Initializing PolicyDeck with seed {seed}, L: {liberalCount}, F: {fascistCount}");
         this.seed = seed;
         InitializeDeck(liberalCount, fascistCount);
         discardPile = new List<Policy>();
@@ -100,8 +101,8 @@ public class PolicyDeck
         #if DEBUG
         int fascist = list.Count(p => p.Type == PolicyType.Fascist);
         int liberal  = list.Count(p => p.Type == PolicyType.Liberal);
-        Console.WriteLine($"[{label}] Total: {list.Count} | F: {fascist} | L: {liberal}");
-        Console.WriteLine($"  [{string.Join(", ", list.Select(p => p.Type == PolicyType.Fascist ? "F" : "L"))}]");
+        ConsoleWriter.Log(this,$"[{label}] Total: {list.Count} | F: {fascist} | L: {liberal}");
+        ConsoleWriter.Log(this,$"  [{string.Join(", ", list.Select(p => p.Type == PolicyType.Fascist ? "F" : "L"))}]");
         #endif
     }
 }

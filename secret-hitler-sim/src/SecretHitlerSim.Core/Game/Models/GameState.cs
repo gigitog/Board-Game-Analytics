@@ -39,12 +39,21 @@ public class GameState
 
     public GameState(int gameId, int seed, byte playerCount, List<Player> players, IBoard board)
     {
+        ConsoleWriter.Log(this, $"Initializing GameState for game {gameId} with seed {seed} and player count {playerCount}");
         GameId = gameId;
         Seed = seed;
         PlayerCount = playerCount;
         Players = players;
         Board = board;
         Deck = new PolicyDeck(seed);
+        Round = 1;
+        Phase = GamePhase.Setup;
+        PresidentIndex = 0;
+        PendingSpecialElectionPresidentIndex = 0;
+        LastElectedPresidentIndex = 0;
+        LastElectedChancellorIndex = 0;
+        ElectionFailures = 0;
+        GameOver = false;
     }
 }
 

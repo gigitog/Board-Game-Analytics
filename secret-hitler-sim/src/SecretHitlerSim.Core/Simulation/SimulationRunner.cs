@@ -8,12 +8,14 @@ public class SimulationRunner
 {
     public void RunGames(SimulationConfig simConfig, GameRuleset ruleset)
     {
-        
+        ConsoleWriter.Important(this,$"We are running {simConfig.GamesCount} games");
         // gameEngine.PlayGames(gameNumber,seed, ruleset.PlayerCount);
         for (int i = 0; i < simConfig.GamesCount; i++)
         {
+            ConsoleWriter.Log(this,$"Starting game {i + 1} with seed {simConfig.BaseSeed + i}");
             GameEngine gameEngine = new GameEngine();
             gameEngine.PlayGame(i, simConfig.BaseSeed + i, 5); // Increment seed for each game to ensure different randomness
+            ConsoleWriter.Separator();
         }
     }
 
