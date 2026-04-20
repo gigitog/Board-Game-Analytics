@@ -1,5 +1,6 @@
 ﻿using SH.GameLogic.Config;
 using SH.GameLogic.Game;
+using SH.GameLogic.Simulation;
 
 namespace SH.Simulation;
 
@@ -11,12 +12,13 @@ internal static class Program
 
         var config = new SimulationConfig
         {
-            GamesCount = 1, // (1) means it will be multiplied by 6. We are testing (1) game time for 5, 6, 7, 8, 9 and 10 players
+            GamesCount = 15, // (1) means it will be multiplied by 6. We are testing (1) game time for 5, 6, 7, 8, 9 and 10 players
             BaseSeed = 12344
         };
 
-        var engine = new GameEngine();
-        engine.PlayGames(15,1, 5); // 15 games, Test with 5 players
+        SimulationRunner runner = new SimulationRunner();
+        runner.RunGames(config, new GameRuleset());
+
         Console.WriteLine($"GamesCount = {config.GamesCount}");
     }
 }

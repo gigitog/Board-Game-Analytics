@@ -14,14 +14,7 @@ public class GameEngine
         System.Console.WriteLine("This is our smoke test 1213");
     }
 
-    public void PlayGames(int gameNumber, int seed, byte playerCount)
-    {
-        for (int i = 0; i < gameNumber; i++)
-        {
-            PlayGame(i, seed + i, playerCount); // Increment seed for each game to ensure different randomness
-        }
-    }
-    private void PlayGame(int gameId, int seed, byte playerCount)
+    public void PlayGame(int gameId, int seed, byte playerCount)
     {
         PrepareGame(gameId,seed, playerCount);
         byte debugCounter = 0;
