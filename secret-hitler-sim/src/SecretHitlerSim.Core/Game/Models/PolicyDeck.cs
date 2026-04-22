@@ -3,6 +3,19 @@ public class PolicyDeck
 {
     private Stack<Policy> drawPile;
     private List<Policy> discardPile;
+    public int TotalLiberal
+    { 
+        get => 
+            drawPile.Count(p => p.Type == PolicyType.Liberal) 
+            + discardPile.Count(p => p.Type == PolicyType.Liberal); 
+    }
+    public int TotalFascist 
+    { 
+        get => 
+            drawPile.Count(p => p.Type == PolicyType.Fascist) 
+            + discardPile.Count(p => p.Type == PolicyType.Fascist); 
+    }
+
     private int seed;
     public int RemainingCount => drawPile.Count;
 

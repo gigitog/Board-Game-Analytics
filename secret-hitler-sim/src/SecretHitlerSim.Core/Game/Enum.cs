@@ -43,7 +43,12 @@ public enum GamePhase
 
 public enum WinReasonType
 {
-    FiveLiberalPolicies, SixFascistPolicies, HitlerElectedChancellor, HitlerExecuted
+    MaxLiberalPolicies, 
+    MaxFascistPolicies, 
+    HitlerElectedChancellor, 
+    HitlerExecuted, 
+    MaxLiberalPoliciesChaos, // For analysis if Game enden by chaos 
+    MaxFascistPoliciesChaos
 }
 
 public enum GameResult

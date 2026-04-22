@@ -1,59 +1,81 @@
 using System;
 using System.Runtime.CompilerServices;
+using SH.GameLogic.Game;
+
 public static class ConsoleWriter
 {
+    /*
 
+    level 0 = game
+
+    level 1 = setup / round / result
+
+    level 2 = election / legislative / executive
+
+    level 3 = detailed actions
+    */
     public static bool IsEnabled { get; set; } = true;
+    public static bool UseUnicodeTree { get; set; } = true;
+
     public static void Log(
         object self,
         string message,
+        int level = 0,
         [CallerMemberName] string methodName = "")
     {
         if (!IsEnabled) return;
+
         string className = self.GetType().Name;
-        Info($"[{className}.{methodName}] {message}");
+        Info($"[{className}.{methodName}] {message}", level);
     }
 
-
-    // Important are always printed, regardless of IsEnabled, to ensure critical information is visible even in large simulations
     public static void Important(
         object self,
         string message,
+        int level = 0,
         [CallerMemberName] string methodName = "")
     {
         string className = self.GetType().Name;
-        Info($"[{className}.{methodName}] {message}");
+        Important($"[{className}.{methodName}] {message}", level);
     }
-
 
     public static void Important(
         string className,
         string message,
+        int level = 0,
         [CallerMemberName] string methodName = "")
     {
-        Info($"[{className}.{methodName}] {message}");
+        Important($"[{className}.{methodName}] {message}", level);
     }
 
-    public static void ImportantSeparator()
+    public static void Important(string message, int level = 0)
     {
-        Console.WriteLine(new string('-', 60));
+        WriteColored("[*]", ConsoleColor.Magenta, message, level, ignoreIsEnabled: true);
     }
 
-    // Helpful methods
-
-    public static void Info(string message)
+    public static void Info(string message, int level = 0)
     {
-        Console.WriteLine($"[INFO] {message}");
+        WriteColored("[i]", ConsoleColor.Cyan, message, level);
     }
 
-    public static void Warning(string message)
+    public static void Warning(string message, int level = 0)
     {
-        Console.WriteLine($"[WARN] {message}");
+        WriteColored("[!!!]", ConsoleColor.Yellow, message, level);
     }
 
-    public static void Error(string message)
+    public static void Error(string message, int level = 0)
     {
-        Console.WriteLine($"[ERROR] {message}");
+        WriteColored("[ERROR]", ConsoleColor.Red, message, level, ignoreIsEnabled: true);
+    }
+
+    public static void Success(string message, int level = 0)
+    {
+        WriteColored("[+]", ConsoleColor.Green, message, level);
+    }
+
+    public static void Section(string message, int level = 0)
+    {
+        WriteColored("├──", ConsoleColor.Blue, message, level);
     }
 
     public static void Separator()
@@ -62,73 +84,86 @@ public static class ConsoleWriter
         Console.WriteLine(new string('-', 60));
     }
 
-    
+    public static void ImportantSeparator()
+    {
+        Console.WriteLine(new string('=', 60));
+    }
 
     public static void RoundStart(int gameId, int round, int presidentId)
     {
-        WriteColored("#", ConsoleColor.Blue, $"[ROUND] Game={gameId}, Round={round}, President=P{presidentId}");
-        
+        Section($"Round {round} (Game {gameId}, President=P{presidentId})", 1);
     }
 
     public static void ElectionResult(int presidentId, int chancellorId, bool elected, int electionFailures)
     {
-        Console.WriteLine(
-            $"[ELECTION] President=P{presidentId}, Chancellor=P{chancellorId}, " +
-            $"Elected={elected}, Tracker={electionFailures}");
+        if (elected)
+            Success($"Election: President=P{presidentId}, Chancellor=P{chancellorId}, Tracker={electionFailures}", 3);
+        else
+            Warning($"Election failed: President=P{presidentId}, Chancellor=P{chancellorId}, Tracker={electionFailures}", 3);
     }
 
     public static void ChaosTriggered()
     {
-        Console.WriteLine("[CHAOS] 3 failed governments. Top policy is enacted automatically.");
+        Warning("Chaos triggered: top policy enacted automatically", 3);
     }
-
+// Legislative
+    public static void DrawCards(List<Policy> cards)
+    {
+        Info($"Cards drawn: {string.Join(", ", cards.Select(c => c.Type == PolicyType.Fascist ? "F" : "L"))}", 3);
+    }
+// Legislative Result
     public static void PolicyEnacted(string policy, int liberalPolicies, int fascistPolicies)
     {
-        Console.WriteLine(
-            $"[POLICY] Enacted={policy}, LiberalTrack={liberalPolicies}, FascistTrack={fascistPolicies}");
+        Info($"Policy enacted: {policy} | Liberal={liberalPolicies}, Fascist={fascistPolicies}", 3);
     }
-
+// Executive
     public static void ExecutiveAction(string powerName, int presidentId, int? targetId = null)
     {
-        Console.WriteLine(
-            $"[POWER] President=P{presidentId}, Power={powerName}, Target={(targetId.HasValue ? $"P{targetId}" : "-")}");
+        Info($"Executive action: {powerName}, President=P{presidentId}, Target={(targetId.HasValue ? $"P{targetId}" : "-")}", 3);
     }
 
     public static void PlayerExecuted(int playerId)
     {
-        Console.WriteLine($"[EXECUTION] Player P{playerId} was executed.");
+        Warning($"Player executed: P{playerId}", 3);
     }
 
     public static void InvestigationResult(int presidentId, int targetId, string party)
     {
-        Console.WriteLine($"[INVESTIGATE] President=P{presidentId}, Target=P{targetId}, Party={party}");
+        Info($"Investigation: President=P{presidentId}, Target=P{targetId}, Party={party}", 3);
     }
 
-    public static void GameStateSnapshot(
-        int gameId,
-        int round,
-        int liberalPolicies,
-        int fascistPolicies,
-        int electionFailures)
+    public static void GameStateSnapshot(int gameId, int round, int liberalPolicies, int fascistPolicies, int electionFailures)
     {
-        Console.WriteLine(
-            $"[STATE] Game={gameId}, Round={round}, Lib={liberalPolicies}, Fas={fascistPolicies}, Tracker={electionFailures}");
+        Info($"State: Game={gameId}, Round={round}, Lib={liberalPolicies}, Fas={fascistPolicies}, Tracker={electionFailures}", 2);
     }
 
     public static void GameResult(int gameId, string winner, string reason, int rounds)
     {
-        Console.WriteLine(
-            $"[RESULT] Game={gameId}, Winner={winner}, Reason={reason}, Rounds={rounds}");
+        Important($"Game={gameId}, Winner={winner}, Reason={reason}, Rounds={rounds}", 0);
     }
 
-    private static void WriteColored(string symbol, ConsoleColor color, string message)
+    private static void WriteColored(string symbol, ConsoleColor color, string message, int level = 0, bool ignoreIsEnabled = false)
     {
-        if (!IsEnabled) return;
+        if (!ignoreIsEnabled && !IsEnabled) return;
+
+        string indent = BuildIndent(level);
 
         var oldColor = Console.ForegroundColor;
         Console.ForegroundColor = color;
-        Console.Write($"{symbol} ");
+        Console.Write($"{indent}{symbol} ");
         Console.ForegroundColor = oldColor;
         Console.WriteLine(message);
+    }
+
+    private static string BuildIndent(int level)
+    {
+        if (level <= 0) return "";
+
+        if (UseUnicodeTree)
+        {
+            return new string(' ', 0) + string.Concat(System.Linq.Enumerable.Repeat("│  ", level));
+        }
+
+        return string.Concat(System.Linq.Enumerable.Repeat("|  ", level));
     }
 }

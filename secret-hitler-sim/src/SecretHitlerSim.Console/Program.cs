@@ -14,7 +14,7 @@ internal static class Program
 
         var config = new SimulationConfig
         {
-            GamesCount = 1, // (1) means it will be multiplied by 6. We are testing (1) game time for 5, 6, 7, 8, 9 and 10 players
+            GamesCount = 3, // (1) means it will be multiplied by 6. We are testing (1) game time for 5, 6, 7, 8, 9 and 10 players
             BaseSeed = 1000
         };
 
@@ -24,6 +24,6 @@ internal static class Program
         SimulationRunner runner = new SimulationRunner();
         runner.RunGames(config, new GameRuleset());
 
-        Console.WriteLine($"GamesCount = {config.GamesCount}");
+        
     }
 }

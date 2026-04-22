@@ -9,6 +9,6 @@ public class SimulationConfig
     {
         GamesCount = 1; // Default to 1 game per player count (5-10)
         BaseSeed = 12345; // Default seed for reproducibility
-        Console.WriteLine("SimulationConfig initialized");
+        ConsoleWriter.Log(this, "SimulationConfig initialized with default values");
     }
 }
