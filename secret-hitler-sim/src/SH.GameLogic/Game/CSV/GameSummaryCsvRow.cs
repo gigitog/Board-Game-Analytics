@@ -1,5 +1,5 @@
 
-public class GameSummayCsvRow
+public class GameSummayCsvRow : IGameListener
 {
     public int GameId { get; set; }
     public int Seed { get; set; }

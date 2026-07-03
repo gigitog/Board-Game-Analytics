@@ -21,9 +21,8 @@ internal static class Program
         // Setup logging based on the num of games to avoid overwhelming the console with too much output
         if (config.GamesCount > 5) ConsoleWriter.IsEnabled = false;
 
+        
         SimulationRunner runner = new SimulationRunner();
         runner.RunGames(config, new GameRuleset());
-
-        
     }
 }

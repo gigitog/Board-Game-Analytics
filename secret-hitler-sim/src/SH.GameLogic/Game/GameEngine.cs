@@ -1,4 +1,5 @@
 using System.Xml.Linq;
+using SH.GameLogic.Config;
 
 namespace SH.GameLogic.Game;
 
@@ -28,9 +29,9 @@ public class GameEngine
     private GameState gameState;
     private byte maxRounds = 5;
 
-    public GameEngine(int gameId, int seed, byte playerCount)
+    public GameEngine(int gameId, int seed, byte playerCount, GameRuleset ruleset)
     {
-        PrepareGame(gameId,seed, playerCount);
+        PrepareGame(gameId,seed, playerCount, ruleset);
     }
 
     public void RunSmokeTest()
@@ -77,19 +78,24 @@ public class GameEngine
         ConsoleWriter.GameResult(gameState.GameId,  PartyType.Liberal.ToString(), "Normal End", gameState.Round);
     }
 
-    private void PrepareGame(int gameId, int seed, byte playerCount)
+    private void PrepareGame(int gameId, int seed, byte playerCount, GameRuleset ruleset)
     {
         // Initialize game state, shuffle decks, assign roles, etc.
         ConsoleWriter.Separator();
         ConsoleWriter.Log(this, $"Preparing game {gameId} with seed {seed} and player count {playerCount}");
         IBoard board = new DefaultBoard(playerCount);
-
-        gameState = new GameState(gameId, seed, playerCount, CreatePlayers(playerCount), board);
+        List<Player> players = CreatePlayers(playerCount);
+        gameState = new GameState(gameId, seed, playerCount, players, board);
+        ConsoleWriter.Log(this, $"Game is prepared. Players are: {string.Join(", ", players.Select(p => $"{p.PlayerId}({p.Role})"))}");
     }
 
     private List<Player> CreatePlayers(byte playerCount)
     {
         List<Player> players = new List<Player>();
+        for (byte i = 1; i < playerCount; i++)
+        {
+        
+        }
         Player player1 = new Player(1, RoleType.Hitler, PartyType.Fascist, new DefaultFascistStrategy());
         players.Add(player1);
         return players;
